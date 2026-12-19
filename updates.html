@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Updates | Aegis</title>
+<meta name="description" content="New features, improvements and changes to the Aegis Discord bot.">
+<meta name="theme-color" content="#09080F">
+<link rel="icon" href="aegis-logo.png">
+<style>
+:root{--bg:#09080F;--bg2:#100E19;--p:#8557E8;--pl:#A78BFA;--s:#C4C4D0;--w:#F5F3FA;--line:#211e2e;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--s);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;left:0;top:0;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(133,87,232,.12),transparent 65%);opacity:0;transition:opacity .4s}
+nav{position:sticky;top:0;z-index:10;transition:.3s}
+nav.stuck{background:rgba(9,8,15,.82);backdrop-filter:blur(12px)}
+nav .in{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--line)}
+nav b{color:var(--w);font-size:17px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+nav b img{width:26px;height:26px}
+nav .l{display:flex;gap:26px;font-size:14px}
+nav .l a{position:relative}
+nav .l a:hover,nav .l a.on{color:var(--w)}
+nav .l a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--pl);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav .l a:hover::after,nav .l a.on::after{transform:scaleX(1)}
+
+header.top{padding:72px 0 36px}
+.live{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:var(--pl);border:1px solid rgba(167,139,250,.3);border-radius:99px;padding:4px 13px 4px 11px;margin-bottom:22px;animation:fadeup .7s both}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--pl);box-shadow:0 0 0 0 rgba(167,139,250,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(167,139,250,0)}100%{box-shadow:0 0 0 0 rgba(167,139,250,0)}}
+h1{color:var(--w);font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .ln i{display:block;font-style:normal;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2) i{animation-delay:.12s;background:linear-gradient(90deg,var(--w),var(--pl),var(--w));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:up .9s .12s cubic-bezier(.2,.8,.2,1) forwards,sheen 5s 1.2s linear infinite}
+@keyframes up{to{transform:none}}
+@keyframes sheen{to{background-position:-200% 0}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+header.top p{max-width:460px;margin:20px 0 28px;animation:fadeup .8s .4s both}
+.stats{display:flex;gap:36px;flex-wrap:wrap;animation:fadeup .8s .55s both}
+.stats div{font-size:13px}
+.stats b{display:block;color:var(--w);font-size:1.35rem;letter-spacing:-.02em}
+
+.tools{position:sticky;top:68px;z-index:9;background:rgba(9,8,15,.88);backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--w);font:inherit;font-size:15px;padding:11px 14px 11px 40px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input::placeholder{color:#7d7b8e}
+.search input:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(133,87,232,.18)}
+.search svg{position:absolute;left:13px;top:50%;margin-top:-9px;width:18px;height:18px;stroke:#7d7b8e;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;background:none;border:1px solid var(--line);border-radius:99px;padding:5px 13px;font-size:13.5px;transition:.2s}
+.chips button:hover{border-color:var(--pl);color:var(--w)}
+.chips button.on{background:var(--p);border-color:var(--p);color:#fff}
+.chips button em{font-style:normal;opacity:.6;margin-left:5px;font-size:12px}
+
+main{padding:44px 0 20px}
+.feed{position:relative;padding-left:34px}
+.feed::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--p),var(--line) 25%,var(--line))}
+.item{position:relative;margin-bottom:22px;animation:cardin .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes cardin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.item::before{content:"";position:absolute;left:-34px;top:26px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--line);transition:.3s}
+.item:hover::before{border-color:var(--pl);background:var(--pl);box-shadow:0 0 14px rgba(167,139,250,.6)}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:22px 24px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px)}
+.head{display:flex;gap:16px;align-items:flex-start}
+.ico{flex:none;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line);transition:transform .35s}
+.card:hover .ico{transform:rotate(-6deg) scale(1.06)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
+.tag{border-radius:5px;padding:1px 8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px}
+.cat{color:#a6a4b8;border:1px solid var(--line)}
+.when{color:#8a889b}
+.latest{background:var(--w);color:#09080F}
+.card h3{color:var(--w);font-size:1.18rem;letter-spacing:-.015em;line-height:1.3}
+.card .d{margin-top:6px;font-size:.95rem}
+.cmds{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.cmds button{font:12.5px var(--mono);background:rgba(255,255,255,.02);color:var(--w);border:1px solid var(--line);border-radius:6px;padding:4px 9px;transition:.2s}
+.cmds button:hover{border-color:var(--pl);transform:translateY(-2px)}
+.cmds button.ok{border-color:var(--p);color:var(--pl)}
+.tg{margin-top:16px;background:none;border:none;color:var(--pl);font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+.tg svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.tg[aria-expanded=true] svg{transform:rotate(180deg)}
+.tg:hover{color:var(--w)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 28px;padding-top:16px;margin-top:14px;border-top:1px solid var(--line);font-size:.92rem}
+.more li{position:relative;padding-left:17px}
+.more li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:1px;background:var(--pl)}
+.note{margin-top:14px;font-size:.88rem;padding:10px 14px;border-radius:6px;background:rgba(196,196,208,.05);border-left:2px solid var(--s)}
+
+.t-new .card{background:linear-gradient(135deg,rgba(133,87,232,.11),var(--bg2) 55%);border-color:rgba(133,87,232,.3);border-left:3px solid var(--p)}
+.t-new .card:hover{border-color:var(--p);box-shadow:0 12px 36px -16px rgba(133,87,232,.6)}
+.t-new .ico{color:var(--pl);background:rgba(133,87,232,.14);border-color:rgba(133,87,232,.35)}
+.t-new .tag.ty{background:var(--p);color:#fff}
+.t-improvement .card:hover{border-color:rgba(196,196,208,.4)}
+.t-improvement .ico{color:var(--w);background:rgba(196,196,208,.08);border-color:rgba(196,196,208,.25);border-radius:50%}
+.t-improvement .tag.ty{background:rgba(196,196,208,.16);color:var(--w)}
+.t-infra .card{border-style:dashed;border-color:#34304a}
+.t-infra .card:hover{border-color:var(--pl)}
+.t-infra .ico{color:#9da0b4;background:none;border-style:dashed;border-radius:6px}
+.t-infra .tag.ty{border:1px dashed #5a5675;color:#b4b3c6;font-family:var(--mono)}
+.t-infra h3{font-family:var(--mono);font-size:1.05rem}
+.t-fix .card{border-left:3px solid #5fc9a0}
+.t-fix .ico{color:#5fc9a0;background:rgba(95,201,160,.1);border-color:rgba(95,201,160,.3)}
+.t-fix .tag.ty{background:rgba(95,201,160,.18);color:#8be0bc}
+
+.empty{text-align:center;padding:56px 0;border:1px dashed var(--line);border-radius:12px;animation:cardin .5s both}
+.empty b{display:block;color:var(--w);margin-bottom:6px}
+.btn{display:inline-block;padding:10px 20px;border-radius:8px;font-size:14.5px;font-weight:600;border:1px solid var(--line);background:none;transition:.2s;position:relative;overflow:hidden}
+.btn:hover{border-color:var(--pl);color:var(--w);transform:translateY(-2px)}
+.btn.fill{background:var(--p);border-color:var(--p);color:#fff}
+.btn.fill:hover{background:#9568f0;box-shadow:0 8px 26px -6px rgba(133,87,232,.7)}
+.loadrow{text-align:center;padding:8px 0 26px}
+.empty .btn{margin-top:16px}
+
+.up{border-top:1px solid var(--line);padding:48px 0;display:grid;grid-template-columns:200px 1fr;gap:32px}
+.up h2{color:var(--w);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.up ul{list-style:none;display:grid;gap:12px}
+.up li{border:1px dashed #34304a;border-radius:10px;padding:14px 18px}
+.up li b{color:var(--w);display:block}
+.up .none{opacity:.85}
+.end{padding:56px 0 72px;border-top:1px solid var(--line)}
+.end h2{color:var(--w);font-size:1.6rem;letter-spacing:-.025em;margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;opacity:.7}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--pl);outline-offset:2px}
+.priv{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px dashed #4a4466;color:var(--w);font-size:14.5px;font-weight:600;margin-right:8px;cursor:default}
+.priv svg{width:15px;height:15px;fill:none;stroke:var(--pl);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.end p{max-width:480px;margin-bottom:22px}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  header.top{padding:48px 0 28px}
+  .feed{padding-left:24px}
+  .item::before{left:-24px;width:13px;height:13px}
+  .feed::before{left:6px}
+  .card{padding:18px}
+  .ico{width:38px;height:38px}
+  .more ul{grid-template-columns:1fr}
+  .up{grid-template-columns:1fr;gap:18px}
+  nav .l{gap:14px;font-size:13px}
+  nav .l a.hide{display:none}
+  .stats{gap:26px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .ln i{transform:none!important}
+  h1 .ln:nth-child(2) i{-webkit-text-fill-color:var(--pl)}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="glow"></div>
+<nav>
+  <div class="wrap"><div class="in">
+    <a href="index.html"><b><img src="aegis-logo.png" alt="">Aegis</b></a>
+    <div class="l"><a class="hide" href="index.html#what">What it does</a><a class="hide" href="index.html#commands">Commands</a><a class="on" href="updates.html">Updates</a><a href="#invite">Invite</a></div>
+  </div></div>
+</nav>
+
+<div class="wrap">
+  <header class="top">
+    <div class="live"><i></i><span id="latestLine">Latest update</span></div>
+    <h1><span class="ln"><i>Aegis keeps</i></span><span class="ln"><i>getting better.</i></span></h1>
+    <p>Explore the latest features, improvements and updates to Aegis.</p>
+    <div class="stats">
+      <div><b id="statTotal">0</b>updates</div>
+      <div><b id="statNew">0</b>new features</div>
+      <div><b id="statImp">0</b>improvements</div>
+    </div>
+  </header>
+</div>
+
+<div class="tools"><div class="wrap">
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search updates, features or commands" aria-label="Search updates" autocomplete="off">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter updates"></div>
+</div></div>
+
+<main class="wrap">
+  <p id="count" style="font-size:13px;margin-bottom:22px" aria-live="polite"></p>
+  <div class="feed" id="feed"></div>
+  <div class="loadrow" id="loadrow"></div>
+</main>
+
+<div class="wrap">
+  <section class="up rv" id="upcoming">
+    <h2>Upcoming</h2>
+    <div id="upList"></div>
+  </section>
+  <section class="end rv" id="invite">
+    <h2>Add it to your server.</h2>
+    <a class="btn fill" href="https://discord.com/oauth2/authorize?client_id=1583025430439395471&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener">Add to Discord</a>
+  </section>
+</div>
+<footer><div class="wrap">Aegis</div></footer>
+
+<script>
+/*
+  To add an update, put a new object at the TOP of UPDATES.
+  type: "new" | "improvement" | "infra" | "fix"
+  Optional fields: version, date (YYYY-MM-DD), note, cmds
+  Planned features go in UPCOMING as { title, desc } with no dates.
+*/
+var UPDATES=[
+{id:"music",icon:"music",type:"new",cat:"Music",title:"Aegis Music",
+ desc:"A listening statistics system powered by ListenBrainz. Free to use, no Last.fm Pro needed.",
+ cmds:[",fm",",topartists",",whoknows The Weeknd"],
+ feats:["Free ListenBrainz account linking","Currently playing when available","Recent listening history","Top artists, albums and tracks","Music profiles","Server music leaderboards","WhoKnows artist discovery","Music taste comparisons","Artist crowns","Spotify listening-history imports","Apple Music listening-history imports"],
+ note:"This is a stats system, not a player, and there are no music games. Spotify and Apple Music imports use the history files you export from those services. They are not live account syncs."},
+{id:"snipe",icon:"eye",type:"improvement",cat:"Moderation",title:"Interactive 24-hour snipe",
+ desc:"Browse everything deleted in a channel over the last day, page by page.",
+ cmds:[",s",",snipe",",cs"],
+ feats:["Deleted messages from the past 24 hours","Previous and next buttons","Dropdown navigation","Original and deletion timestamps","Author information","Attachment previews","Stored in SQLite, so it survives restarts","Old history cleaned up automatically","Clear one channel with ,cs"]},
+{id:"afk",icon:"moon",type:"new",cat:"Community",title:"AFK system",
+ desc:"Set an AFK status and Aegis tells people who mention you, then welcomes you back.",
+ cmds:[",afk",",afk off",",afk check",",afk list"],
+ feats:["Custom AFK status and reason","Automatic notice when you are mentioned","Detects when you return","Welcome-back message","Tracks how long you were away","Status persists across restarts","Optional AFK nickname"]},
+{id:"levelcards",icon:"chart",type:"new",cat:"Community",title:"Image-based level cards",
+ desc:"Rank and level now come as a generated PNG card in the Aegis purple theme.",
+ cmds:[",level",",level @member",",rank"],
+ feats:["Member profile picture","Current level","Total XP","XP progress bar","Server rank","Purple-themed design"]},
+{id:"hardban",icon:"ban",type:"new",cat:"Moderation",title:"Advanced hardban",
+ desc:"Ban someone who is no longer in the server, by user ID or mention.",
+ cmds:[",hardban USER_ID reason"],
+ feats:["Target by user ID or mention","Permanent bans","Configurable message deletion","Attempts to DM the user","Creates a moderation case","Sent to the moderation log channel","Permission and role hierarchy checks"]},
+{id:"tickets",icon:"ticket",type:"improvement",cat:"Server Management",title:"Custom ticket panels",
+ desc:"Ticket setup is now guided, so admins no longer need long commands.",
+ feats:["Panel is published automatically","Custom panel title and description","Custom button text and emoji","Choose the ticket category","Custom ticket channel names","Custom welcome message","Dedicated ticket logs","Interactive ticket creation"]},
+{id:"jail",icon:"lock",type:"improvement",cat:"Moderation",title:"Fast jail system",
+ desc:"Jailing makes fewer Discord API requests, so role changes are quicker.",
+ feats:["Faster role updates","Member roles are saved and restored","Configurable jail role","Configurable jail channel","Jail and unjail records","Moderation case integration","DM notifications"]},
+{id:"botprofile",icon:"user",type:"new",cat:"Customization",title:"Custom bot profile",
+ desc:"Give Aegis its own nickname, avatar and banner in your server.",
+ cmds:[",botprofile",",botname",",botavatar",",botbanner"],
+ feats:["Custom server nickname","Custom server avatar","Custom server banner","Reset each setting on its own","Settings are per server"]},
+{id:"nuke",icon:"zap",type:"improvement",cat:"Administration",title:"Safer server nuke",
+ desc:"Channel recreation now has a countdown you can cancel.",
+ cmds:[",nuke"],
+ feats:["Five-second countdown","Cancel with a button","Cancels if the countdown message is deleted","Keeps channel settings","Keeps permission overwrites","Rebinds system channel configuration"]},
+{id:"modutils",icon:"shield",type:"new",cat:"Moderation",title:"New moderation utilities",
+ desc:"More moderation commands, plus cleaner feedback when you use them.",
+ cmds:[",strip",",hardban",",warn",",ban",",kick",",timeout"],
+ feats:["Role stripping","Hardban","Moderation DMs","Dedicated case logs","Thumbs-up reaction on prefix commands","Better public and private replies"]},
+{id:"video",icon:"play",type:"improvement",cat:"Community",title:"Social video reposting",
+ desc:"Instagram Reels and YouTube Shorts links can be reposted as a video attachment.",
+ feats:["Instagram Reel detection","YouTube Shorts detection","Replies with the video when the downloader and host support it","Upload size limits","Download concurrency limits","Temporary files cleaned up","Fails gracefully when a video can't be fetched"],
+ note:"Not every link will work. It depends on the video being public and on what your host allows."},
+{id:"hosting",icon:"server",type:"infra",cat:"Infrastructure",title:"Hosting compatibility",
+ desc:"Aegis runs cleanly on common bot hosts.",
+ feats:["Node.js 22 compatible","Wispbyte configuration","CogitHost startup integration","Automatic hosting presence support","Slash-command deployment is separate from bot startup","SQLite data is preserved"]}
+];
+var UPCOMING=[];
+
+var ICONS={
+music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+ticket:'<path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 7v2M13 11v2M13 15v2"/>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
+play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+server:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>'
+};
+var TYPE_LABEL={"new":"New","improvement":"Improved","infra":"Infrastructure","fix":"Fix"};
+var MGMT=["Server Management","Customization","Administration"];
+var FILTERS=[
+ {k:"all",l:"All",f:function(){return true}},
+ {k:"new",l:"New features",f:function(u){return u.type==="new"}},
+ {k:"improvement",l:"Improvements",f:function(u){return u.type==="improvement"}},
+ {k:"moderation",l:"Moderation",f:function(u){return u.cat==="Moderation"}},
+ {k:"community",l:"Community",f:function(u){return u.cat==="Community"}},
+ {k:"music",l:"Music",f:function(u){return u.cat==="Music"}},
+ {k:"mgmt",l:"Server management",f:function(u){return MGMT.indexOf(u.cat)>-1}},
+ {k:"infra",l:"Infrastructure",f:function(u){return u.cat==="Infrastructure"}}
+];
+var PAGE=6,shown=PAGE,active="all",query="";
+
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function $(id){return document.getElementById(id)}
+function fmtDate(d){var x=new Date(d+"T00:00:00");return isNaN(x)?"":x.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"})}
+function hay(u){return (u.title+" "+u.desc+" "+u.cat+" "+TYPE_LABEL[u.type]+" "+(u.feats||[]).join(" ")+" "+(u.cmds||[]).join(" ")+" "+(u.note||"")).toLowerCase()}
+
+function list(){
+  var f=FILTERS.filter(function(x){return x.k===active})[0].f,q=query.trim().toLowerCase();
+  return UPDATES.filter(function(u){return f(u)&&(!q||hay(u).indexOf(q)>-1)});
+}
+
+function card(u,i,isLatest){
+  var meta='<span class="tag ty">'+TYPE_LABEL[u.type]+'</span><span class="tag cat">'+esc(u.cat)+'</span>';
+  if(u.version)meta+='<span class="when">v'+esc(u.version)+'</span>';
+  if(u.date&&fmtDate(u.date))meta+='<span class="when">'+fmtDate(u.date)+'</span>';
+  if(isLatest)meta+='<span class="tag latest">Latest</span>';
+  var cmds=u.cmds?'<div class="cmds">'+u.cmds.map(function(c){return '<button type="button" data-c="'+esc(c)+'" title="Copy command">'+esc(c)+'</button>'}).join("")+'</div>':"";
+  var feats=(u.feats||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+  var note=u.note?'<div class="note">'+esc(u.note)+"</div>":"";
+  return '<article class="item t-'+u.type+'" style="--d:'+(i*0.06)+'s">'+
+   '<div class="card"><div class="head"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+ICONS[u.icon]+'</svg></div>'+
+   '<div style="min-width:0;flex:1"><div class="meta">'+meta+'</div><h3>'+esc(u.title)+'</h3><p class="d">'+esc(u.desc)+'</p>'+cmds+
+   '<button class="tg" type="button" aria-expanded="false" aria-controls="m-'+u.id+'"><span>Details</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>'+
+   '<div class="more" id="m-'+u.id+'"><div><ul>'+feats+'</ul>'+note+'</div></div></div></div></div></article>';
+}
+
+function render(){
+  var items=list(),feed=$("feed"),visible=items.slice(0,shown);
+  var latestId=UPDATES.length?UPDATES[0].id:null;
+  if(!items.length){
+    feed.innerHTML='<div class="empty"><b>No updates match that.</b>Try a different search or filter.<br><button class="btn" id="clear" type="button">Clear filters</button></div>';
+    $("clear").onclick=function(){query="";$("q").value="";active="all";shown=PAGE;chips();render()};
+    $("loadrow").innerHTML="";
+    $("count").textContent="0 updates";
+    return;
+  }
+  feed.innerHTML=visible.map(function(u,i){return card(u,i,u.id===latestId&&active==="all"&&!query.trim())}).join("");
+  $("count").textContent="Showing "+visible.length+" of "+items.length+" update"+(items.length===1?"":"s");
+  var left=items.length-visible.length;
+  $("loadrow").innerHTML=left>0?'<button class="btn" id="more" type="button">Load more ('+left+' left)</button>':"";
+  if(left>0)$("more").onclick=function(){
+    var before=shown;shown+=PAGE;render();
+    var n=feed.children[before];if(n)n.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+}
+
+function chips(){
+  $("chips").innerHTML=FILTERS.map(function(x){
+    var n=UPDATES.filter(x.f).length;
+    return '<button type="button" data-k="'+x.k+'" class="'+(x.k===active?"on":"")+'" aria-pressed="'+(x.k===active)+'">'+x.l+'<em>'+n+'</em></button>';
+  }).join("");
+}
+
+$("chips").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  active=b.dataset.k;shown=PAGE;chips();render();
+});
+$("q").addEventListener("input",function(e){query=e.target.value;shown=PAGE;render()});
+
+$("feed").addEventListener("click",function(e){
+  var t=e.target.closest(".tg");
+  if(t){
+    var m=$(t.getAttribute("aria-controls")),open=!m.classList.contains("open");
+    m.classList.toggle("open",open);t.setAttribute("aria-expanded",open);
+    t.firstChild.textContent=open?"Hide details":"Details";
+    return;
+  }
+  var c=e.target.closest(".cmds button");
+  if(c){
+    var txt=c.dataset.c,old=c.textContent;
+    var done=function(){c.classList.add("ok");c.textContent="copied";setTimeout(function(){c.classList.remove("ok");c.textContent=old},1000)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(done)}
+    else{var a=document.createElement("textarea");a.value=txt;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();done()}
+  }
+});
+
+/* header stats */
+$("statTotal").textContent=UPDATES.length;
+$("statNew").textContent=UPDATES.filter(function(u){return u.type==="new"}).length;
+$("statImp").textContent=UPDATES.filter(function(u){return u.type==="improvement"}).length;
+if(UPDATES.length){
+  var L=UPDATES[0];
+  $("latestLine").textContent="Latest: "+L.title+(L.version?" (v"+L.version+")":"");
+}else{$("latestLine").textContent="No updates yet"}
+
+/* upcoming */
+$("upList").innerHTML=UPCOMING.length?
+ "<ul>"+UPCOMING.map(function(x){return "<li><b>"+esc(x.title)+"</b>"+esc(x.desc||"")+"</li>"}).join("")+"</ul>":
+ '<div class="none">Nothing announced yet. Planned features will show up here before they ship.</div>';
+
+chips();render();
+
+/* page chrome */
+(function(){
+  var rm=matchMedia("(prefers-reduced-motion:reduce)").matches,nav=document.querySelector("nav");
+  addEventListener("scroll",function(){nav.classList.toggle("stuck",scrollY>10)},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(e){rm?e.classList.add("in"):io.observe(e)});
+  if(rm)return;
+  var g=$("glow");
+  addEventListener("mousemove",function(e){g.style.opacity=1;g.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"});
+  var c=$("bg"),x=c.getContext("2d"),W,H,P=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];var n=Math.min(60,Math.floor(W*H/24000));
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.4,vx:(Math.random()-.5)*.22,vy:-Math.random()*.3-.05,a:Math.random()*.45+.12})}
+  size();addEventListener("resize",size);
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle="rgba(167,139,250,"+p.a+")";x.fill();
+      for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<11000){x.strokeStyle="rgba(133,87,232,"+(.11*(1-d/11000))+")";x.lineWidth=.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+    requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
