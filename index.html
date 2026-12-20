@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aegis</title>
+<meta name="description" content="Moderation, automod, tickets, leveling and music stats for Discord. One bot.">
+<meta name="theme-color" content="#09080F">
+<link rel="icon" href="aegis-logo.png">
+<style>
+:root{--bg:#09080F;--bg2:#100E19;--p:#8557E8;--pl:#A78BFA;--s:#C4C4D0;--w:#F5F3FA;--line:#211e2e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--s);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+nav{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--line)}
+nav b{color:var(--w);font-size:17px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
+.mk{width:32px;height:32px;flex:none;background:url(aegis-logo.png) no-repeat;background-size:38.65px 40.8px;background-position:-3.57px .17px}
+nav div{display:flex;gap:26px;font-size:14px}
+nav div a:hover{color:var(--w)}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:84px 0 92px}
+h1{color:var(--w);font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.08;letter-spacing:-.035em;font-weight:700}
+.hero p{margin:22px 0 32px;max-width:440px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-size:14.5px;font-weight:600;border:1px solid var(--line);margin-right:8px}
+.btn.fill{background:var(--p);border-color:var(--p);color:#fff}
+.btn.fill:hover{background:#9568f0}
+.btn:not(.fill):hover{border-color:var(--pl);color:var(--w)}
+.hero img{width:100%;max-width:380px;justify-self:center;display:block}
+.row{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:44px 0;border-top:1px solid var(--line)}
+.row h2{color:var(--w);font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+dl{display:grid;grid-template-columns:150px 1fr;gap:14px 24px}
+dt{color:var(--w);font-weight:600}
+dd{color:var(--s)}
+.box{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--p);border-radius:6px;padding:18px 20px;font:13.5px/1.7 ui-monospace,Menlo,Consolas,monospace}
+.box .t{color:var(--w)}
+.box .m{color:var(--s);opacity:.7}
+.box .a{color:var(--pl)}
+.cmds{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.cmds button{font:13px ui-monospace,Menlo,Consolas,monospace;background:none;color:var(--w);border:1px solid var(--line);border-radius:6px;padding:7px 11px;cursor:pointer}
+.cmds button:hover{border-color:var(--pl)}
+.small{font-size:13.5px;margin-top:14px;opacity:.8}
+.end{padding:72px 0 80px;border-top:1px solid var(--line)}
+.end h2{color:var(--w);font-size:1.7rem;letter-spacing:-.025em;margin-bottom:22px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;opacity:.7}
+
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#glow{position:fixed;width:520px;height:520px;left:0;top:0;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle,rgba(133,87,232,.13),transparent 65%);transition:opacity .4s;opacity:0}
+nav{position:sticky;top:0;z-index:5;background:rgba(9,8,15,.0);backdrop-filter:blur(0);transition:.3s}
+nav.stuck{background:rgba(9,8,15,.8);backdrop-filter:blur(12px)}
+nav div a{position:relative}
+nav div a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:var(--pl);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav div a:hover::after{transform:scaleX(1)}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .ln i{display:block;font-style:normal;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .ln:nth-child(2) i{animation-delay:.12s}
+h1 .ln:nth-child(3) i{animation-delay:.24s;background:linear-gradient(90deg,var(--w),var(--pl),var(--w));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards,sheen 5s 1.2s linear infinite}
+@keyframes up{to{transform:none}}
+@keyframes sheen{to{background-position:-200% 0}}
+.fade{opacity:0;transform:translateY(16px);animation:fadeup .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.stage{position:relative;justify-self:center;width:100%;max-width:380px;opacity:0;animation:pop 1.2s .15s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{from{opacity:0;transform:scale(.85) rotate(-4deg)}to{opacity:1;transform:none}}
+.stage .tilt{transition:transform .15s ease-out;will-change:transform}
+.stage img{animation:float 6s ease-in-out infinite,pulse 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 14px rgba(133,87,232,.25))}50%{filter:drop-shadow(0 0 36px rgba(133,87,232,.6))}}
+.ring{position:absolute;inset:-8%;border-radius:50%;border:1px dashed rgba(167,139,250,.28);animation:spin 40s linear infinite;pointer-events:none}
+.ring.r2{inset:-18%;border-style:solid;border-color:rgba(196,196,208,.08);animation-duration:70s;animation-direction:reverse}
+.ring::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--pl);box-shadow:0 0 12px var(--pl)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn{position:relative;overflow:hidden;transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.fill:hover{box-shadow:0 8px 26px -6px rgba(133,87,232,.7)}
+.btn.fill::after{content:"";position:absolute;top:0;left:-70%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn.fill:hover::after{left:130%}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.row{position:relative}
+.row::before{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:linear-gradient(90deg,var(--p),transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.row.in::before{transform:scaleX(1)}
+dt{transition:color .3s,transform .3s}
+dl dt.rv.in:hover{color:var(--pl);transform:translateX(4px)}
+.box{min-height:132px;position:relative;overflow:hidden}
+.box::after{content:"";position:absolute;left:0;right:0;top:-40%;height:40%;background:linear-gradient(transparent,rgba(167,139,250,.07),transparent);animation:scan 5s linear infinite;pointer-events:none}
+@keyframes scan{to{top:120%}}
+.caret{display:inline-block;width:7px;height:14px;background:var(--pl);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.cmds button{transition:transform .2s,border-color .2s,background .2s}
+.cmds button:hover{transform:translateY(-3px);background:rgba(133,87,232,.1)}
+.cmds button:active{transform:scale(.95)}
+.end h2{background:linear-gradient(90deg,var(--w),var(--pl),var(--w));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 6s linear infinite}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  h1 .ln i,.fade,.stage,.rv{opacity:1!important;transform:none!important}
+  h1 .ln:nth-child(3) i{-webkit-text-fill-color:var(--pl)}
+  .row::before{transform:none}
+}
+
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nc{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;transition:border-color .25s,transform .25s,box-shadow .25s}
+.nc:hover{border-color:rgba(167,139,250,.45);transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(133,87,232,.6)}
+.nc b{display:block;color:var(--w);margin-bottom:4px}
+.nc span{font-size:.92rem}
+.hm{display:grid;grid-template-columns:200px 1fr;gap:0;padding:0;overflow:hidden;border-left:3px solid var(--p)}
+.hm .cats{border-right:1px solid var(--line);padding:10px;display:flex;flex-direction:column;gap:2px;font-family:system-ui,sans-serif}
+.hm .cats button{background:none;border:none;text-align:left;color:var(--s);font:14px system-ui,sans-serif;padding:7px 10px;border-radius:6px;transition:.2s}
+.hm .cats button:hover{background:rgba(255,255,255,.04);color:var(--w)}
+.hm .cats button.on{background:rgba(133,87,232,.2);color:var(--w)}
+.hm .pane{padding:16px 20px;font:14px/1.6 system-ui,sans-serif;min-height:120px}
+.hm .pane b{color:var(--w);display:block;font-size:15px;margin-bottom:4px}
+.hm .pane .ac{display:inline-block;margin-top:10px;font-size:12px;border:1px solid var(--line);border-radius:5px;padding:1px 8px;color:#b4b3c6}
+.ex{grid-column:1/-1;font-size:12.5px;opacity:.7;padding:8px 20px;border-top:1px solid var(--line);font-family:system-ui,sans-serif}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.ctl button{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 13px;font-size:13.5px;color:var(--s);cursor:pointer;transition:.2s}
+.ctl button:hover{border-color:var(--pl);color:var(--w)}
+.ctl button.on{background:var(--p);border-color:var(--p);color:#fff}
+.ctl.acc button.on{background:rgba(133,87,232,.22);border-color:var(--p);color:var(--w)}
+.csearch{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:8px;color:var(--w);font:inherit;font-size:14.5px;padding:9px 13px;margin-bottom:14px;outline:none;transition:.2s}
+.csearch:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(133,87,232,.18)}
+.crow{display:grid;grid-template-columns:minmax(150px,230px) 1fr auto;gap:6px 18px;align-items:center;padding:11px 0;border-top:1px solid var(--line);animation:cin .4s both;animation-delay:var(--d,0s)}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.crow button{justify-self:start;font:13px ui-monospace,Menlo,Consolas,monospace;background:rgba(255,255,255,.02);color:var(--w);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;transition:.2s;text-align:left}
+.crow button:hover{border-color:var(--pl);transform:translateY(-2px)}
+.crow button.ok{border-color:var(--p);color:var(--pl)}
+.crow .ds{font-size:.92rem}
+.crow .pm{display:block;font-size:12px;opacity:.65}
+.tier{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:5px;justify-self:end}
+.tier.public{border:1px solid rgba(196,196,208,.35);color:var(--s)}
+.tier.moderator{background:var(--p);color:#fff}
+.tier.admin{border:1px dashed var(--pl);color:var(--pl)}
+.cnone{padding:22px 0;border-top:1px solid var(--line);opacity:.8}
+.priv{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;border:1px dashed #4a4466;color:var(--w);font-size:14.5px;font-weight:600;margin-right:8px;cursor:default}
+.priv svg{width:15px;height:15px;fill:none;stroke:var(--pl);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.end p{max-width:480px;margin-bottom:22px}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;padding:48px 0}
+  .stage{order:-1;max-width:220px;justify-self:start}
+  .row{grid-template-columns:1fr;gap:18px}
+  dl{grid-template-columns:1fr;gap:2px}
+  dd{margin-bottom:12px}
+  nav div{gap:16px}
+  .ngrid{grid-template-columns:1fr}
+  .hm{grid-template-columns:1fr}
+  .hm .cats{border-right:none;border-bottom:1px solid var(--line);flex-direction:row;flex-wrap:wrap}
+  .crow{grid-template-columns:1fr auto}
+  .crow .ds{grid-column:1/-1;order:3}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><div id="glow"></div>
+<div class="wrap">
+  <nav>
+    <b><span class="mk" aria-hidden="true"></span>Aegis</b>
+    <div><a href="#what">What it does</a><a href="#new">New</a><a href="#commands">Commands</a><a href="updates.html">Updates</a><a href="#invite">Invite</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1><span class="ln"><i>One bot.</i></span><span class="ln"><i>Complete server</i></span><span class="ln"><i>control.</i></span></h1>
+      <p class="fade" style="animation-delay:.5s">Aegis is an all-in-one Discord bot built for communities, combining advanced moderation, server management, leveling, music and member utilities in one customizable system.</p>
+      <span class="fade" style="animation-delay:.65s;display:inline-block"><a class="btn fill" href="https://discord.com/oauth2/authorize?client_id=1583025430439395471&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener">Add to Discord</a>
+      <a class="btn" href="#what">See what it does</a></span>
+    </div>
+    <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="tilt"><img src="aegis-logo.png" alt="Aegis logo"></div></div>
+  </header>
+
+  <div class="row rv" id="what">
+    <h2>What it does</h2>
+    <dl>
+      <dt>Moderation</dt><dd>Ban, kick, timeout, warnings, jail, role stripping, and hardban for people who already left. Cases, moderator notes and detailed logs keep a record, and members get a DM when action is taken. AutoMod has configurable exemptions.</dd>
+      <dt>Server management</dt><dd>Custom prefix, lockdown and channel locking, nuke and channel recreation, tickets with custom panels, giveaways, suggestions, reminders and welcome messages. The bot's own nickname, avatar and banner can be customized where Discord supports it.</dd>
+      <dt>Leveling</dt><dd>XP with cooldowns, rank cards, a server leaderboard, level-up announcements and reward roles. Staff can run timed XP boost events.</dd>
+      <dt>Member features</dt><dd>AFK status with mention notices, avatar lookup, snipe for deleted messages, and previews for supported Instagram Reels and YouTube Shorts links.</dd>
+      <dt>Music</dt><dd>Link ListenBrainz for now playing, recent tracks, top artists, albums and tracks, profiles, server leaderboards, WhoKnows and artist crowns. Spotify and Apple Music history imports work where supported. It tracks listening and does not play music.</dd>
+    </dl>
+  </div>
+
+  <div class="row rv" id="new">
+    <h2>New</h2>
+    <div class="ngrid">
+      <div class="nc"><b>XP boost events</b><span>Staff can start a temporary 2x, 3x or 5x XP multiplier to get a server talking. Events run on a timer and carry on after a bot restart.</span></div>
+      <div class="nc"><b>Level leaderboard</b><span>A server ranking by level and XP, so everyone can see who is climbing.</span></div>
+      <div class="nc"><b>Advanced purge</b><span>Clear messages by filter instead of wiping everything: a user, bots, humans, links, attachments, images, embeds, mentions or keywords.</span></div>
+      <div class="nc"><b>Welcome DM</b><span>Send new members a customized welcome message directly. It can be switched on or off for your server.</span></div>
+    </div>
+  </div>
+
+  <div class="row rv" id="help">
+    <h2>Help menu</h2>
+    <div>
+      <p style="margin-bottom:16px">A compact, interactive help menu. Pick a category to see what it covers and who can use it, instead of scrolling one huge list.</p>
+      <div class="nc hm">
+        <div class="cats" id="hcats"></div>
+        <div class="pane" id="hpane"></div>
+        <div class="ex">Example only.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row rv">
+    <h2>In the logs</h2>
+    <div class="box"><div id="log"></div><div class="small" style="margin-top:10px">Example only.</div></div>
+  </div>
+
+  <div class="row rv" id="commands">
+    <h2>Commands</h2>
+    <div>
+      <p style="margin-bottom:16px">Default prefix is <span style="color:var(--pl);font-family:ui-monospace,Menlo,monospace">,</span> and it can be changed per server. Click a command to copy it.</p>
+      <input class="csearch" id="cq" type="search" placeholder="Search commands" aria-label="Search commands" autocomplete="off">
+      <div class="ctl" id="ccat" role="group" aria-label="Command category"></div>
+      <div class="ctl acc" id="cacc" role="group" aria-label="Who can use it"></div>
+      <div id="clist"></div>
+      <p class="small" style="margin-top:16px">The full list, with permissions, is in the in-bot help menu.</p>
+    </div>
+  </div>
+
+  <div class="end rv" id="invite">
+    <h2>Add it to your server.</h2>
+    <a class="btn fill" href="https://discord.com/oauth2/authorize?client_id=1583025430439395471&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener">Add to Discord</a>
+  </div>
+</div>
+<footer><div class="wrap">Aegis</div></footer>
+<script>
+(function(){
+  var rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var nav=document.querySelector('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('stuck',scrollY>10)},{passive:true});
+
+  // scroll reveal with stagger
+  document.querySelectorAll('dl dt,dl dd').forEach(function(e,i){e.classList.add('rv');e.style.setProperty('--d',(Math.floor(i/2)*0.07)+'s')});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+  if(rm){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})}
+
+  // cursor glow + logo tilt
+  var g=document.getElementById('glow'),tilt=document.querySelector('.tilt'),stage=document.querySelector('.stage');
+  addEventListener('mousemove',function(e){
+    if(rm)return;
+    g.style.opacity=1;g.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+    var r=stage.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/innerWidth,y=(e.clientY-(r.top+r.height/2))/innerHeight;
+    tilt.style.transform='perspective(800px) rotateY('+(x*18)+'deg) rotateX('+(-y*18)+'deg)';
+  });
+
+  // particles
+  var c=document.getElementById('bg'),x=c.getContext('2d'),W,H,P=[];
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;P=[];var n=Math.min(70,Math.floor(W*H/22000));
+    for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.4,vx:(Math.random()-.5)*.25,vy:-Math.random()*.35-.05,a:Math.random()*.5+.15})}
+  size();addEventListener('resize',size);
+  function tick(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-5){p.y=H+5;p.x=Math.random()*W}if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(167,139,250,'+p.a+')';x.fill();
+      for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<12000){x.strokeStyle='rgba(133,87,232,'+(.12*(1-d/12000))+')';x.lineWidth=.6;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}}
+    requestAnimationFrame(tick);
+  }
+  if(!rm)tick();
+
+  // typing log
+  var cases=[
+    ['Case #42 \u00b7 Warn','@example','@staff','Spamming in #general'],
+    ['Case #43 \u00b7 Timeout \u00b7 1h','@example2','@staff','Mention spam'],
+    ['Case #44 \u00b7 Jail','@example3','@staff2','Repeated rule breaking']
+  ];
+  var log=document.getElementById('log'),k=0;
+  function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function render(c,n){
+    var full=['<div class="t">'+esc(c[0])+'</div>','<div class="m">Member &nbsp;&nbsp;&nbsp;<span class="a">'+esc(c[1])+'</span></div>','<div class="m">Moderator <span class="a">'+esc(c[2])+'</span></div>','<div class="m">Reason &nbsp;&nbsp;&nbsp;'+esc(c[3])+'</div>'];
+    return full.slice(0,n).join('')+(n<4?'':'')+'<span class="caret"></span>';
+  }
+  function play(){
+    var c=cases[k%cases.length],n=1;k++;
+    log.innerHTML=render(c,1);
+    var t=setInterval(function(){n++;log.innerHTML=render(c,n);if(n>=4){clearInterval(t);setTimeout(play,3200)}},650);
+  }
+  if(rm){log.innerHTML=render(cases[0],4).replace('<span class="caret"></span>','')}else{
+    var started=false,lo=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!started){started=true;play()}},{threshold:.3});lo.observe(log);
+  }
+})();
+document.querySelectorAll('.cmds button').forEach(function(b){
+  b.onclick=function(){
+    var o=b.textContent,t=b.dataset.c;
+    var ok=function(){b.textContent='copied';setTimeout(function(){b.textContent=o},1000)};
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
+    else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}
+  };
+});
+</script>
+<script>
+(function(){
+  function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+  /* help menu mock */
+  var H=[
+   ["Moderation","Bans, kicks, timeouts, warnings, jail, purge, cases and logs.","Moderators"],
+   ["Server Management","Prefix, locking, tickets, giveaways, suggestions, reminders and welcome messages.","Administrators"],
+   ["Leveling","Rank cards, the leaderboard, level roles and XP boost events.","Everyone to view, staff to configure"],
+   ["Member","AFK, avatar, snipe and other everyday utilities.","Everyone"],
+   ["Music","ListenBrainz stats, charts, WhoKnows and imports.","Everyone"],
+   ["Configuration","Bot profile and server settings.","Administrators"]
+  ];
+  var hc=document.getElementById("hcats"),hp=document.getElementById("hpane");
+  function pick(i){
+    hc.innerHTML=H.map(function(h,j){return '<button type="button" class="'+(i===j?"on":"")+'" data-i="'+j+'">'+h[0]+'</button>'}).join("");
+    hp.innerHTML='<b>'+esc(H[i][0])+'</b>'+esc(H[i][1])+'<br><span class="ac">Who can use it: '+esc(H[i][2])+'</span>';
+  }
+  hc.addEventListener("click",function(e){var b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+  pick(0);
+
+  /* command explorer */
+  var CATS=["Moderation","Server Management","Leveling","Member","Music","Configuration"];
+  var ACC=[["all","All"],["public","Public"],["moderator","Moderator"],["admin","Admin"]];
+  var TL={public:"Public",moderator:"Moderator",admin:"Admin"};
+  var C=[
+   ["Moderation",",ban @user reason","Permanently bans a member.","moderator","Ban Members"],
+   ["Moderation",",hardban USER_ID reason","Bans someone who is no longer in the server.","moderator"],
+   ["Moderation",",kick","Removes a member from the server.","moderator"],
+   ["Moderation",",timeout","Temporarily mutes a member.","moderator"],
+   ["Moderation",",warn @user reason","Adds a warning to a member's record.","moderator"],
+   ["Moderation",",strip","Strips a member's roles.","moderator"],
+   ["Server Management",",nuke","Recreates a channel after a five-second countdown you can cancel.","admin"],
+   ["Leveling",",rank","Shows your rank card.","public"],
+   ["Leveling",",level","Shows your level card.","public"],
+   ["Leveling",",level @member","Shows another member's level card.","public"],
+   ["Member",",afk","Sets your AFK status with a reason.","public"],
+   ["Member",",afk off","Clears your AFK status.","public"],
+   ["Member",",afk check","Checks someone's AFK status.","public"],
+   ["Member",",afk list","Lists members who are AFK.","public"],
+   ["Member",",snipe","Browses recently deleted messages. ,s works too.","public"],
+   ["Member",",cs","Clears the snipe history for a channel.","moderator"],
+   ["Music",",fm","Shows what you're listening to.","public"],
+   ["Music",",topartists","Shows your top artists.","public"],
+   ["Music",",whoknows The Weeknd","Shows who in the server listens to an artist.","public"],
+   ["Configuration",",botprofile","Customizes the bot's profile in your server.","admin"],
+   ["Configuration",",botname","Sets the bot's nickname in your server.","admin"],
+   ["Configuration",",botavatar","Sets the bot's avatar in your server.","admin"],
+   ["Configuration",",botbanner","Sets the bot's banner in your server.","admin"]
+  ];
+  var cat="all",acc="all",q="";
+  function bar(){
+    document.getElementById("ccat").innerHTML=[["all","All"]].concat(CATS.map(function(c){return [c,c]})).map(function(x){return '<button type="button" data-k="'+esc(x[0])+'" class="'+(x[0]===cat?"on":"")+'">'+x[1]+'</button>'}).join("");
+    document.getElementById("cacc").innerHTML=ACC.map(function(x){return '<button type="button" data-k="'+x[0]+'" class="'+(x[0]===acc?"on":"")+'">'+x[1]+'</button>'}).join("");
+  }
+  function list(){
+    var r=C.filter(function(c){
+      return (cat==="all"||c[0]===cat)&&(acc==="all"||c[3]===acc)&&(!q||(c[1]+" "+c[2]).toLowerCase().indexOf(q)>-1)
+    });
+    var el=document.getElementById("clist");
+    if(!r.length){el.innerHTML='<div class="cnone">No commands match that.</div>';return}
+    el.innerHTML=r.map(function(c,i){
+      return '<div class="crow" style="--d:'+(i*0.03)+'s"><button type="button" data-c="'+esc(c[1])+'" title="Copy">'+esc(c[1])+'</button><div class="ds">'+esc(c[2])+(c[4]?'<span class="pm">Needs: '+esc(c[4])+'</span>':'')+'</div><span class="tier '+c[3]+'">'+TL[c[3]]+'</span></div>';
+    }).join("");
+  }
+  document.getElementById("ccat").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;cat=b.dataset.k;bar();list()});
+  document.getElementById("cacc").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;acc=b.dataset.k;bar();list()});
+  document.getElementById("cq").addEventListener("input",function(e){q=e.target.value.trim().toLowerCase();list()});
+  document.getElementById("clist").addEventListener("click",function(e){
+    var b=e.target.closest("button");if(!b)return;
+    var t=b.dataset.c,o=b.textContent;
+    function ok(){b.classList.add("ok");b.textContent="copied";setTimeout(function(){b.classList.remove("ok");b.textContent=o},1000)}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok)}
+    else{var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();ok()}
+  });
+  bar();list();
+})();
+</script>
+</body>
+</html>
