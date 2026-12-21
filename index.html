@@ -8,7 +8,7 @@
 <meta property="og:title" content="Aegis">
 <meta property="og:description" content="Moderation, automod, tickets, leveling and music stats for Discord. One bot.">
 <meta name="theme-color" content="#09080F">
-<link rel="icon" href="aegis-logo (1).png?v=2">
+<link rel="icon" href="aegis-logo%20(1).png">
 <style>
 :root{--bg:#09080F;--bg2:#100E19;--p:#8557E8;--pl:#A78BFA;--s:#C4C4D0;--w:#F5F3FA;--line:#211e2e}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 .wrap{max-width:1000px;margin:0 auto;padding:0 28px}
 nav{display:flex;justify-content:space-between;align-items:center;height:68px;border-bottom:1px solid var(--line)}
 nav b{color:var(--w);font-size:17px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.mk{width:32px;height:32px;flex:none;background:url(aegis-logo (1).png) no-repeat;background-size:38.65px 40.8px;background-position:-3.57px .17px}
+.mk{width:32px;height:32px;flex:none;background:url(aegis-logo.png) no-repeat;background-size:38.65px 40.8px;background-position:-3.57px .17px}
 nav div{display:flex;gap:26px;font-size:14px}
 nav div a:hover{color:var(--w)}
 .hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:84px 0 92px}
@@ -173,21 +173,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pl);outline-offset:
 .dc img.dlogo{display:block;width:20px;height:15px;flex:none;filter:none;animation:none}
 .end .btn{display:inline-flex;align-items:center;vertical-align:top}
 .vbar{text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.55);border-radius:8px;padding:7px 12px;margin-top:10px}
-.vbar{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;position:relative;overflow:hidden;padding:14px;border-radius:14px;background:linear-gradient(100deg,#3b45c4,#7c3aed,#5865F2,#3b45c4);background-size:300% 100%;animation:vflow 6s linear infinite;box-shadow:0 0 34px -6px rgba(124,58,237,.85)}
-.vbar b{display:block;font-size:19px;line-height:1.25}
-.vbar small{font-size:13px;font-weight:500;opacity:.9}
-.vchk{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#5865F2;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:vpop 2s ease-in-out infinite}
-.vbar::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:rgba(255,255,255,.3);transform:skewX(-20deg);animation:vshine 3.5s ease-in-out infinite}
-@keyframes vflow{to{background-position:300% 0}}
-@keyframes vpop{50%{transform:scale(1.15);box-shadow:0 0 0 8px rgba(255,255,255,.18)}}
-@keyframes vshine{60%,100%{left:110%}}
-@media(prefers-reduced-motion:reduce){.vbar,.vchk,.vbar::after{animation:none}}
+/* calmer hero */
+#glow,.ring,.box::after,.vpill+*::after{display:none}
+#bg{opacity:.35}
+.hero{padding:56px 0 72px}
+.hero p.vpill{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:5px 14px 5px 6px;border:1px solid rgba(88,101,242,.5);border-radius:99px;background:rgba(88,101,242,.12);color:#F5F3FA;font-size:13px;font-weight:600}
+.vpill span{width:20px;height:20px;border-radius:50%;background:#5865F2;display:flex;align-items:center;justify-content:center;font-size:12px}
+h1 .ln:nth-child(3) i{animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards}
+.stage{max-width:300px}
+.stage img{animation:none;filter:drop-shadow(0 0 28px rgba(133,87,232,.3))}
+.end h2{animation:none}
+@media(max-width:860px){.stage{max-width:150px}.hero{padding:32px 0 56px;gap:24px}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><div id="glow"></div>
 <div class="wrap">
-  <div class="vbar"><span class="vchk">✓</span><span><b>Aegis is officially verified!</b><small>A verified app on Discord</small></span></div>
   <nav>
     <b><span class="mk" aria-hidden="true"></span>Aegis</b>
     <div class="links"><a href="#what">What it does</a><a href="#new">New</a><a href="#help">Help menu</a><a href="#commands">Commands</a><a href="updates.html">Updates</a><a href="#invite">Invite</a></div>
@@ -196,13 +197,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pl);outline-offset:
 
   <header class="hero">
     <div>
+      <p class="vpill"><span>✓</span>Officially verified app on Discord</p>
       <h1><span class="ln"><i>One bot.</i></span><span class="ln"><i>Complete server</i></span><span class="ln"><i>control.</i></span></h1>
       <p class="fade" style="animation-delay:.5s">Aegis is an all-in-one Discord bot built for communities, combining advanced moderation, server management, leveling, music and member utilities in one customizable system.</p>
       <span class="fade" style="animation-delay:.65s;display:flex;flex-wrap:wrap;gap:10px"><a class="btn fill" href="https://discord.com/oauth2/authorize?client_id=1583025430439395471&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener">Add to Discord</a>
       <a class="btn dc" href="https://discord.gg/UED3th96EE" target="_blank" rel="noopener"><img class="dlogo" src="discord-logo.svg?v=2" alt="" width="20" height="15">Join our Discord</a>
       <a class="btn" href="#what">See what it does</a></span>
     </div>
-    <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="tilt"><img src="aegis-logo (1).png?v=2" alt="Aegis logo"></div></div>
+    <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="tilt"><img src="aegis-logo%20(1).png" alt="Aegis logo"></div></div>
   </header>
 
   <div class="row rv" id="what">
