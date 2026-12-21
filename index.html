@@ -8,7 +8,7 @@
 <meta property="og:title" content="Aegis">
 <meta property="og:description" content="Moderation, automod, tickets, leveling and music stats for Discord. One bot.">
 <meta name="theme-color" content="#09080F">
-<link rel="icon" href="aegis-logo.png">
+<link rel="icon" href="aegis-logo.png?v=2">
 <style>
 :root{--bg:#09080F;--bg2:#100E19;--p:#8557E8;--pl:#A78BFA;--s:#C4C4D0;--w:#F5F3FA;--line:#211e2e}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -172,11 +172,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pl);outline-offset:
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .dc img.dlogo{display:block;width:20px;height:15px;flex:none;filter:none;animation:none}
 .end .btn{display:inline-flex;align-items:center;vertical-align:top}
+.vbar{text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:rgba(88,101,242,.18);border:1px solid rgba(88,101,242,.55);border-radius:8px;padding:7px 12px;margin-top:10px}
+.vbar{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;position:relative;overflow:hidden;padding:14px;border-radius:14px;background:linear-gradient(100deg,#3b45c4,#7c3aed,#5865F2,#3b45c4);background-size:300% 100%;animation:vflow 6s linear infinite;box-shadow:0 0 34px -6px rgba(124,58,237,.85)}
+.vbar b{display:block;font-size:19px;line-height:1.25}
+.vbar small{font-size:13px;font-weight:500;opacity:.9}
+.vchk{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#5865F2;font-size:23px;font-weight:800;display:flex;align-items:center;justify-content:center;animation:vpop 2s ease-in-out infinite}
+.vbar::after{content:"";position:absolute;top:0;bottom:0;width:70px;left:-90px;background:rgba(255,255,255,.3);transform:skewX(-20deg);animation:vshine 3.5s ease-in-out infinite}
+@keyframes vflow{to{background-position:300% 0}}
+@keyframes vpop{50%{transform:scale(1.15);box-shadow:0 0 0 8px rgba(255,255,255,.18)}}
+@keyframes vshine{60%,100%{left:110%}}
+@media(prefers-reduced-motion:reduce){.vbar,.vchk,.vbar::after{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="bg"></canvas><div id="glow"></div>
 <div class="wrap">
+  <div class="vbar"><span class="vchk">✓</span><span><b>Aegis is officially verified!</b><small>A verified app on Discord</small></span></div>
   <nav>
     <b><span class="mk" aria-hidden="true"></span>Aegis</b>
     <div class="links"><a href="#what">What it does</a><a href="#new">New</a><a href="#help">Help menu</a><a href="#commands">Commands</a><a href="updates.html">Updates</a><a href="#invite">Invite</a></div>
@@ -191,7 +202,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--pl);outline-offset:
       <a class="btn dc" href="https://discord.gg/UED3th96EE" target="_blank" rel="noopener"><img class="dlogo" src="discord-logo.svg?v=2" alt="" width="20" height="15">Join our Discord</a>
       <a class="btn" href="#what">See what it does</a></span>
     </div>
-    <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="tilt"><img src="aegis-logo.png" alt="Aegis logo"></div></div>
+    <div class="stage"><div class="ring r2"></div><div class="ring"></div><div class="tilt"><img src="aegis-logo.png?v=2" alt="Aegis logo"></div></div>
   </header>
 
   <div class="row rv" id="what">
