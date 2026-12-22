@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aegis</title>
-<meta name="description" content="Moderation, automod, tickets, leveling and music stats for Discord. One bot.">
+<meta name="description" content="Moderation, economy, server automation, VoiceMaster, leveling and community tools for Discord. One bot.">
 <meta property="og:title" content="Aegis">
-<meta property="og:description" content="Moderation, automod, tickets, leveling and music stats for Discord. One bot.">
+<meta property="og:description" content="Moderation, economy, server automation, VoiceMaster, leveling and community tools for Discord. One bot.">
 <meta name="theme-color" content="#09080F">
 <link rel="icon" href="aegis-logo%20(1).png">
 <style>
@@ -199,7 +199,7 @@ h1 .ln:nth-child(3) i{animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards}
     <div>
       <p class="vpill"><span>✓</span>Officially verified app on Discord</p>
       <h1><span class="ln"><i>One bot.</i></span><span class="ln"><i>Complete server</i></span><span class="ln"><i>control.</i></span></h1>
-      <p class="fade" style="animation-delay:.5s">Aegis is an all-in-one Discord bot built for communities, combining advanced moderation, server management, leveling, music and member utilities in one customizable system.</p>
+      <p class="fade" style="animation-delay:.5s">Aegis is an all-in-one Discord bot built for communities, combining advanced moderation, economy, server automation, VoiceMaster, leveling, music and community tools in one customizable system.</p>
       <span class="fade" style="animation-delay:.65s;display:flex;flex-wrap:wrap;gap:10px"><a class="btn fill" href="https://discord.com/oauth2/authorize?client_id=1583025430439395471&permissions=8&integration_type=0&scope=bot" target="_blank" rel="noopener">Add to Discord</a>
       <a class="btn dc" href="https://discord.gg/UED3th96EE" target="_blank" rel="noopener"><img class="dlogo" src="discord-logo.svg?v=2" alt="" width="20" height="15">Join our Discord</a>
       <a class="btn" href="#what">See what it does</a></span>
@@ -211,9 +211,14 @@ h1 .ln:nth-child(3) i{animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards}
     <h2>What it does</h2>
     <dl>
       <dt>Moderation</dt><dd>Ban, kick, timeout, warnings, jail, role stripping, and hardban for people who already left. Cases, moderator notes and detailed logs keep a record, and members get a DM when action is taken. AutoMod has configurable exemptions.</dd>
-      <dt>Server management</dt><dd>Custom prefix, lockdown and channel locking, nuke and channel recreation, tickets with custom panels, giveaways, suggestions, reminders and welcome messages. The bot's own nickname, avatar and banner can be customized where Discord supports it.</dd>
+      <dt>Server management</dt><dd>Custom prefix, lockdown and channel locking, nuke and channel recreation, tickets with custom panels, giveaways, suggestions, reminders, welcome messages, server/channel/role information and reputation tools. The bot's own nickname, avatar and banner can be customized where Discord supports it.</dd>
+      <dt>Economy</dt><dd>Server-based virtual currency, daily rewards, work commands, member-to-member coin transfers and economy leaderboards.</dd>
+      <dt>Automation</dt><dd>Automatic keyword replies and emoji reactions, sticky messages, automatic thread creation and a starboard for popular messages.</dd>
+      <dt>Community</dt><dd>Anonymous confessions, counting, birthday announcements and optional birthday roles, alongside interactive games and fun commands.</dd>
+      <dt>Server security</dt><dd>Anti-nuke activity monitoring, detection of suspicious channel and role changes, and alerts for staff.</dd>
+      <dt>VoiceMaster</dt><dd>Temporary voice channels with room ownership controls, transfers, renaming, user limits and automatic cleanup.</dd>
       <dt>Leveling</dt><dd>XP with cooldowns, rank cards, a server leaderboard, level-up announcements and reward roles. Staff can run timed XP boost events.</dd>
-      <dt>Member features</dt><dd>AFK status with mention notices, avatar lookup, snipe for deleted messages, and previews for supported Instagram Reels and YouTube Shorts links.</dd>
+      <dt>Member features</dt><dd>AFK status with mention notices, avatar lookup, snipe for deleted messages, voice moderation, advanced message cleanup, thread and message utilities, text tools, calculators and timestamp tools, plus previews for supported Instagram Reels and YouTube Shorts links.</dd>
       <dt>Music</dt><dd>Link ListenBrainz for now playing, recent tracks, top artists, albums and tracks, profiles, server leaderboards, WhoKnows and artist crowns. Spotify and Apple Music history imports work where supported. It tracks listening and does not play music.</dd>
     </dl>
   </div>
@@ -225,6 +230,12 @@ h1 .ln:nth-child(3) i{animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards}
       <div class="nc"><b>Level leaderboard</b><span>A server ranking by level and XP, so everyone can see who is climbing.</span></div>
       <div class="nc"><b>Advanced purge</b><span>Clear messages by filter instead of wiping everything: a user, bots, humans, links, attachments, images, embeds, mentions or keywords.</span></div>
       <div class="nc"><b>Welcome DM</b><span>Send new members a customized welcome message directly. It can be switched on or off for your server.</span></div>
+      <div class="nc"><b>Economy system</b><span>Give your server its own virtual currency with daily rewards, work, coin transfers and leaderboards.</span></div>
+      <div class="nc"><b>Server automation</b><span>Automate keyword replies, emoji reactions, sticky messages, thread creation and starboard highlights.</span></div>
+      <div class="nc"><b>Community tools</b><span>Add anonymous confessions, counting, birthday announcements, optional birthday roles and fun commands.</span></div>
+      <div class="nc"><b>Anti-nuke security</b><span>Monitor suspicious activity and channel or role changes, with alerts for your staff team.</span></div>
+      <div class="nc"><b>VoiceMaster</b><span>Create temporary voice rooms and manage ownership, names, user limits and automatic cleanup.</span></div>
+      <div class="nc"><b>61 new command actions</b><span>A major expansion across economy, automation, community, security, VoiceMaster and more. Supported commands also have comma-prefix equivalents.</span></div>
     </div>
   </div>
 
@@ -334,7 +345,10 @@ h1 .ln:nth-child(3) i{animation:up .9s .24s cubic-bezier(.2,.8,.2,1) forwards}
   /* help menu mock */
   var H=[
    ["Moderation","Bans, kicks, timeouts, warnings, jail, purge, cases and logs.","Moderators"],
-   ["Server Management","Prefix, locking, tickets, giveaways, suggestions, reminders and welcome messages.","Administrators"],
+   ["Server Management","Prefix, locking, tickets, giveaways, suggestions, reminders, automation, economy and welcome messages.","Administrators"],
+   ["VoiceMaster","Temporary voice rooms, ownership, room settings and automatic cleanup.","Everyone to create, room owners to manage"],
+   ["Community","Confessions, counting, birthdays, reputation, games and fun commands.","Everyone"],
+   ["Security","Anti-nuke monitoring and alerts for suspicious server changes.","Administrators"],
    ["Leveling","Rank cards, the leaderboard, level roles and XP boost events.","Everyone to view, staff to configure"],
    ["Member","AFK, avatar, snipe and other everyday utilities.","Everyone"],
    ["Music","ListenBrainz stats, charts, WhoKnows and imports.","Everyone"],
