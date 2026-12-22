@@ -211,6 +211,10 @@ footer{border-top:1px solid var(--line);padding:22px 0;font-size:13px;opacity:.7
   Planned features go in UPCOMING as { title, desc } with no dates.
 */
 var UPDATES=[
+{id:"expansion",icon:"sparkles",type:"new",cat:"Feature Expansion",title:"61 new command actions",
+ desc:"A major expansion adds more ways to manage, automate and engage your Discord community. The 61 distinct new command actions span the categories below, with comma-prefix equivalents for supported commands.",
+ feats:["Economy: server-based currency, daily rewards, work, coin transfers and leaderboards","Automation: keyword replies, automatic reactions, sticky messages, automatic threads and starboard","Community: anonymous confessions, counting, birthday announcements and optional birthday roles","Security: anti-nuke monitoring, suspicious channel and role-change detection, and staff alerts","VoiceMaster: temporary voice rooms, ownership transfers, room renaming, user limits and automatic cleanup","More tools: advanced cleanup, voice moderation, lockdown, server/channel/role information, reputation, games, text utilities, calculators and timestamp tools","Thread creation and message utilities"],
+ note:"Existing moderation, leveling, tickets, giveaways, suggestions, welcome messages, role panels, music tracking and server utilities remain available."},
 {id:"xpboost",icon:"trend",type:"new",cat:"Community",title:"XP boost events",
  desc:"Staff can launch a temporary XP multiplier to get a server active.",
  feats:["2x, 3x and 5x multipliers","Timed events that end on their own","Events persist across bot restarts","Works with the existing leveling settings"]},
@@ -292,6 +296,7 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
 zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
 shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
 play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
+sparkles:'<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7 5.3L5 10l5.3-1.7z"/><path d="M19 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/>',
 server:'<rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/>'
 };
 var TYPE_LABEL={"new":"New","improvement":"Improved","infra":"Infrastructure","fix":"Fix"};
@@ -303,6 +308,7 @@ var FILTERS=[
  {k:"moderation",l:"Moderation",f:function(u){return u.cat==="Moderation"}},
  {k:"community",l:"Community",f:function(u){return u.cat==="Community"}},
  {k:"music",l:"Music",f:function(u){return u.cat==="Music"}},
+ {k:"expansion",l:"Feature expansion",f:function(u){return u.cat==="Feature Expansion"}},
  {k:"mgmt",l:"Server management",f:function(u){return MGMT.indexOf(u.cat)>-1}},
  {k:"infra",l:"Infrastructure",f:function(u){return u.cat==="Infrastructure"}}
 ];
